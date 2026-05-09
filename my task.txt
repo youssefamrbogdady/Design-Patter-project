@@ -1,0 +1,35 @@
+abstract class WashDecorator implements WashService {
+    protected WashService wash;
+
+    public WashDecorator(WashService wash) {
+        this.wash = wash;
+    }
+}
+
+class WaxDecorator extends WashDecorator {
+    public WaxDecorator(WashService wash) {
+        super(wash);
+    }
+
+    public String getDescription() {
+        return wash.getDescription() + " + Wax";
+    }
+
+    public double getCost() {
+        return wash.getCost() + 30;
+    }
+}
+
+class InteriorDecorator extends WashDecorator {
+    public InteriorDecorator(WashService wash) {
+        super(wash);
+    }
+
+    public String getDescription() {
+        return wash.getDescription() + " + Interior Cleaning";
+    }
+
+    public double getCost() {
+        return wash.getCost() + 40;
+    }
+}
